@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Risopresse — Impression risographique à Gatineau. Zines, affiches, cartes et papeterie en 12 couleurs, ateliers de groupe. Format max 8,5 × 14 po. / Risograph printing in Gatineau." />
+<link rel="icon" href="data:," />
+<title>Risopresse — Impression risographique / Risograph Printing · Gatineau</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --paper:#f6f0df;
+    --paper-2:#efe6cf;
+    --ink:#20241f;
+    --ink-soft:#4c5147;
+    --card:#fffaf0;
+    --line:#20241f;
+    --jaune:#f2c200;
+    --seafoam:#63bd8a;
+    --teal:#007f7b;
+    --rouge:#e83e36;
+    --mauve:#8a5ba6;
+    --teal-dark:#00665f;
+    --shadow: 6px 6px 0 rgba(32,36,31,.9);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#191c19;
+      --paper-2:#1f231f;
+      --ink:#f2ecd9;
+      --ink-soft:#c9c4b0;
+      --card:#23271f;
+      --line:#f2ecd9;
+      --shadow: 6px 6px 0 rgba(0,0,0,.55);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important; animation:none !important} }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Archivo", system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  /* grain overlay */
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.5; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme: dark){ body::after{mix-blend-mode:screen} }
+  a{color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ a{color:#5fd3c8} }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  button{font:inherit; cursor:pointer}
+  img{max-width:100%; display:block}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
+
+  /* ---------- Header ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:2px solid var(--line);
+  }
+  .topbar-in{display:flex; align-items:center; gap:14px; padding:10px 0; flex-wrap:wrap}
+  .brand{font-weight:900; font-size:1.35rem; letter-spacing:-.02em; text-decoration:none; color:var(--ink); line-height:1}
+  .brand .r{color:var(--rouge)} .brand .p{color:var(--teal)}
+  .brand small{display:block; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px}
+  nav.main{margin-left:auto; display:flex; gap:2px; flex-wrap:wrap; align-items:center}
+  nav.main a{
+    color:var(--ink); text-decoration:none; font-weight:600; font-size:.92rem;
+    padding:9px 10px; border-radius:8px; min-height:36px; display:inline-flex; align-items:center;
+  }
+  nav.main a:hover{background:var(--paper-2); text-decoration:underline; text-underline-offset:3px}
+  .lang-toggle{
+    display:inline-flex; border:2px solid var(--line); border-radius:999px; overflow:hidden; margin-left:8px; background:var(--card);
+  }
+  .lang-toggle button{
+    border:0; background:transparent; color:var(--ink); font-weight:800; font-size:.85rem;
+    padding:8px 14px; min-height:36px; min-width:48px; letter-spacing:.04em;
+  }
+  .lang-toggle button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+  .lang-toggle button:focus-visible, a:focus-visible, .chip:focus-visible, input:focus-visible, select:focus-visible{outline:3px solid var(--jaune); outline-offset:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 0 10px; position:relative}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:34px; align-items:center}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} }
+  .kicker{
+    display:inline-flex; align-items:center; gap:8px; font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600;
+    letter-spacing:.12em; text-transform:uppercase; border:2px solid var(--line); border-radius:999px; padding:7px 13px; background:var(--card);
+  }
+  .kicker i{width:10px;height:10px;border-radius:50%;background:var(--rouge); display:inline-block; box-shadow:14px 0 0 var(--jaune), 28px 0 0 var(--teal)}
+  .kicker span{margin-left:30px}
+  h1{
+    font-size:clamp(2.7rem, 7.2vw, 4.9rem); line-height:.94; letter-spacing:-.03em; font-weight:900; margin:20px 0 6px;
+    text-shadow:3px 3px 0 rgba(232,62,54,.55), -3px -2px 0 rgba(0,127,123,.45);
+  }
+  h1 .riso-word{color:var(--teal)}
+  @media (prefers-color-scheme: dark){ h1 .riso-word{color:#5fd3c8} }
+  .hero-sub{font-size:clamp(1.15rem,2.4vw,1.45rem); font-weight:700; line-height:1.3; margin:10px 0 12px; max-width:34ch}
+  .hero p.lede{color:var(--ink-soft); max-width:56ch; margin:0 0 22px}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-weight:800;
+    border:2px solid var(--line); border-radius:999px; padding:12px 20px; min-height:48px; font-size:1rem;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-primary{background:var(--rouge); color:#fff; box-shadow:4px 4px 0 rgba(32,36,31,.9)}
+  .btn-primary:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 rgba(32,36,31,.9)}
+  .btn-ghost{background:var(--card); color:var(--ink)}
+  .btn-ghost:hover{background:var(--jaune)}
+  .hero-facts{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .hero-facts li{
+    list-style:none; font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600;
+    border:1.5px dashed var(--ink-soft); border-radius:8px; padding:7px 10px; color:var(--ink);
+  }
+  ul.hero-facts{padding:0; margin-left:0}
+  .hero-figure{position:relative}
+  .hero-figure img{
+    border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); width:100%; height:auto;
+  }
+  .hero-figure figcaption{
+    font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--ink-soft); margin-top:12px;
+  }
+  .stamp{
+    position:absolute; top:-16px; right:-6px; transform:rotate(7deg);
+    background:var(--jaune); color:#20241f; border:2px solid #20241f; border-radius:999px;
+    font-weight:900; font-size:.8rem; padding:9px 14px; box-shadow:3px 3px 0 rgba(32,36,31,.85); text-align:center; line-height:1.15;
+  }
+
+  /* ---------- Marquee of inks ---------- */
+  .ink-strip{border-top:2px solid var(--line); border-bottom:2px solid var(--line); margin:38px 0 0; display:grid; grid-template-columns:repeat(5,1fr)}
+  .ink-strip div{padding:12px 8px; text-align:center; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; color:#16181a}
+  .ink-strip .c1{background:var(--jaune)} .ink-strip .c2{background:var(--seafoam)} .ink-strip .c3{background:var(--teal); color:#fff}
+  .ink-strip .c4{background:var(--rouge); color:#fff} .ink-strip .c5{background:var(--mauve); color:#fff}
+  @media (max-width:560px){ .ink-strip div{font-size:.64rem; padding:10px 3px} }
+
+  /* ---------- Sections ---------- */
+  section{padding:52px 0 8px}
+  .sec-head{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:8px}
+  h2{font-size:clamp(1.7rem,4vw,2.4rem); font-weight:900; letter-spacing:-.02em; line-height:1.08; margin:0}
+  h2 .u-jaune{box-shadow:inset 0 -.38em 0 var(--jaune)}
+  h2 .u-sea{box-shadow:inset 0 -.38em 0 var(--seafoam)}
+  h2 .u-teal{box-shadow:inset 0 -.38em 0 rgba(0,127,123,.45)}
+  h2 .u-rouge{box-shadow:inset 0 -.38em 0 rgba(232,62,54,.45)}
+  h2 .u-mauve{box-shadow:inset 0 -.38em 0 rgba(138,91,166,.5)}
+  .sec-lede{color:var(--ink-soft); max-width:68ch; margin:6px 0 24px}
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media (max-width:900px){ .cards{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .cards{grid-template-columns:1fr} }
+  .card{
+    background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:20px 18px 18px; position:relative;
+  }
+  .card::before{content:""; position:absolute; top:0; left:0; right:0; height:10px; border-bottom:2px solid var(--line); border-radius:12px 12px 0 0; background:var(--accent, var(--jaune))}
+  .card h3{margin:12px 0 8px; font-size:1.12rem; font-weight:800; line-height:1.25}
+  .card p{margin:0; color:var(--ink-soft); font-size:.96rem}
+  .card .tag{font-family:"IBM Plex Mono",monospace; font-size:.7rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+
+  /* colours */
+  .colors-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start}
+  @media (max-width:860px){ .colors-grid{grid-template-columns:1fr} }
+  .swatches{display:grid; gap:10px}
+  .swatch{
+    display:flex; align-items:center; gap:14px; width:100%; text-align:left;
+    background:var(--card); border:2px solid var(--line); border-radius:12px; padding:10px 14px 10px 10px; color:var(--ink);
+  }
+  .swatch .dot{width:46px; height:46px; border-radius:10px; border:2px solid rgba(22,24,26,.75); flex:none}
+  .swatch b{font-size:1.02rem}
+  .swatch small{display:block; color:var(--ink-soft); font-weight:400; font-size:.85rem}
+  .swatch .state{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft)}
+  .swatch[aria-pressed="true"]{box-shadow:4px 4px 0 rgba(32,36,31,.85)}
+  .swatch[aria-pressed="true"] .state{color:var(--ink)}
+  .mixer{
+    background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .mixer-head{padding:14px 18px 0}
+  .mixer-head h3{margin:0 0 4px; font-size:1.05rem}
+  .mixer-head p{margin:0; color:var(--ink-soft); font-size:.9rem}
+  .poster{
+    position:relative; height:300px; margin:16px; border:2px solid var(--line); border-radius:10px; overflow:hidden;
+    background:#fbf6e9;
+  }
+  .poster .shape{position:absolute; mix-blend-mode:multiply; opacity:.88; transition:background .2s ease, opacity .2s ease}
+  .poster .s-circle{width:190px;height:190px;border-radius:50%; left:8%; top:34px}
+  .poster .s-arch{width:170px;height:230px;border-radius:90px 90px 0 0; right:10%; top:38px}
+  .poster .s-bars{left:0; right:0; bottom:0; height:74px;
+    background-image:repeating-linear-gradient(90deg, currentColor 0 26px, transparent 26px 44px) !important; opacity:.9}
+  .poster .s-sun{width:74px;height:74px;border-radius:50%; right:26%; top:16px}
+  .poster-note{padding:0 18px 16px; font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--ink-soft)}
+  .encres-fig img{border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); width:100%}
+  .encres-fig figcaption{font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--ink-soft); margin-top:12px}
+
+
+  /* colour boxes */
+  .color-boxes{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:14px}
+  .color-box{background:var(--card); border:2px solid var(--line); border-radius:12px; overflow:hidden}
+  .color-box .fill{height:74px; border-bottom:2px solid var(--line)}
+  .color-box .meta{padding:10px 12px 12px}
+  .color-box b{font-size:.98rem; display:block; line-height:1.25}
+  .color-box .cmyk{font-family:"IBM Plex Mono",monospace; font-size:.74rem; color:var(--ink-soft); letter-spacing:.02em}
+  .color-note{font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--ink-soft); margin-top:16px}
+  .cards-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:700px){ .cards-2{grid-template-columns:1fr} }
+  .card .duree{font-family:"IBM Plex Mono",monospace; font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-top:12px; color:var(--ink)}
+
+
+  /* exemples */
+  .exemples-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start}
+  @media (max-width:900px){ .exemples-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .exemples-grid{grid-template-columns:1fr} }
+  .exemple img{border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); width:100%}
+  .exemple figcaption{font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--ink-soft); margin-top:10px}
+
+  /* formats */
+  .spec-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  @media (max-width:700px){ .spec-grid{grid-template-columns:1fr} }
+  .spec{background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:20px}
+  .spec .big{font-size:clamp(1.9rem,4.5vw,2.7rem); font-weight:900; letter-spacing:-.02em; line-height:1.05}
+  .spec h3{margin:0 0 8px; font-size:1.05rem; font-weight:800}
+  .spec p, .spec li{color:var(--ink-soft); font-size:.96rem}
+  .spec p{margin:0}
+  .spec ul{margin:8px 0 0; padding-left:18px}
+  .spec li{margin:4px 0}
+  .format-visual{display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-top:14px}
+  .sheet{border:2px solid var(--line); background:#fbf6e9; color:#20241f; position:relative; border-radius:4px; display:flex; align-items:center; justify-content:center; text-align:center; font-family:"IBM Plex Mono",monospace; font-weight:600}
+  .sheet .inner{border:1.5px dashed rgba(32,36,31,.55); position:absolute; inset:9px; border-radius:2px}
+  .sheet span{position:relative; padding:6px}
+  .sheet-legal{width:170px; height:118px; background:linear-gradient(135deg, rgba(242,194,0,.35), rgba(99,189,138,.3))}
+  .sheet-letter{width:128px; height:100px}
+  .sheet-half{width:100px; height:76px; background:linear-gradient(135deg, rgba(232,62,54,.22), rgba(138,91,166,.25))}
+  .sheet small{display:block; font-weight:400; font-size:.68rem}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; counter-reset:step}
+  @media (max-width:900px){ .steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:540px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--card); border:2px solid var(--line); border-radius:var(--radius); padding:18px}
+  .step .num{
+    width:42px;height:42px;border-radius:50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:1.1rem; color:#16181a; margin-bottom:12px;
+  }
+  .step:nth-child(1) .num{background:var(--jaune)} .step:nth-child(2) .num{background:var(--seafoam)}
+  .step:nth-child(3) .num{background:var(--rouge); color:#fff} .step:nth-child(4) .num{background:var(--mauve); color:#fff}
+  .step h3{margin:0 0 6px; font-size:1.02rem}
+  .step p{margin:0; color:var(--ink-soft); font-size:.93rem}
+
+  /* builder */
+  .builder{
+    background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:26px;
+  }
+  @media (max-width:860px){ .builder{grid-template-columns:1fr} }
+  .field{margin-bottom:20px}
+  .field > label, .field > .flabel{display:block; font-weight:800; margin-bottom:8px; font-size:.98rem}
+  .field select{
+    width:100%; padding:11px 12px; font:inherit; border:2px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); min-height:48px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{
+    border:2px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink);
+    padding:9px 14px; font-weight:700; font-size:.9rem; display:inline-flex; align-items:center; gap:8px; min-height:40px;
+  }
+  .chip i{width:14px;height:14px;border-radius:50%; border:1.5px solid rgba(22,24,26,.7); display:inline-block; flex:none}
+  .chip[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+  input[type="range"]{width:100%; accent-color:var(--rouge); min-height:36px}
+  .range-row{display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--ink-soft)}
+  .range-val{font-weight:700; color:var(--ink); font-size:1rem}
+  .summary{
+    background:var(--paper); border:1.5px dashed var(--ink-soft); border-radius:10px; padding:16px 18px; font-size:.96rem;
+  }
+  .summary h3{margin:0 0 10px; font-size:1rem}
+  .summary ul{margin:0; padding-left:18px}
+  .summary li{margin:5px 0}
+  .summary .note{color:var(--ink-soft); font-size:.88rem; margin-top:12px}
+  .builder-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+  .btn-small{padding:10px 16px; min-height:44px; font-size:.93rem}
+  .copied{font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:var(--teal-dark); font-weight:600; align-self:center}
+  @media (prefers-color-scheme: dark){ .copied{color:#5fd3c8} }
+
+  /* faq */
+  details{
+    background:var(--card); border:2px solid var(--line); border-radius:12px; margin-bottom:10px; padding:4px 18px;
+  }
+  summary{font-weight:800; cursor:pointer; padding:12px 0; min-height:44px; display:flex; align-items:center}
+  details p{color:var(--ink-soft); margin:0 0 16px}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center}
+  @media (max-width:860px){ .two-col{grid-template-columns:1fr} }
+  .framed img{border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); width:100%}
+  .framed figcaption{font-family:"IBM Plex Mono",monospace; font-size:.75rem; color:var(--ink-soft); margin-top:12px}
+  .checklist{list-style:none; padding:0; margin:14px 0 0}
+  .checklist li{padding:9px 0 9px 34px; position:relative; border-bottom:1px dashed color-mix(in srgb, var(--ink-soft) 45%, transparent)}
+  .checklist li:last-child{border-bottom:0}
+  .checklist li::before{
+    content:""; position:absolute; left:0; top:10px; width:20px; height:20px; border-radius:6px; border:2px solid var(--line);
+  }
+  .checklist li:nth-child(5n+1)::before{background:var(--jaune)} .checklist li:nth-child(5n+2)::before{background:var(--seafoam)}
+  .checklist li:nth-child(5n+3)::before{background:var(--teal)} .checklist li:nth-child(5n+4)::before{background:var(--rouge)}
+  .checklist li:nth-child(5n+5)::before{background:var(--mauve)}
+  .checklist b{display:block}
+  .checklist span{color:var(--ink-soft); font-size:.94rem}
+
+  /* contact */
+  .contact-box{
+    border:2px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow);
+    background:linear-gradient(120deg, rgba(242,194,0,.28), rgba(99,189,138,.22) 38%, rgba(0,127,123,.18) 62%, rgba(138,91,166,.22));
+    background-color:var(--card);
+    padding:28px 24px; text-align:center;
+  }
+  .contact-box h2{margin-bottom:8px}
+  .contact-box p{color:var(--ink-soft); max-width:56ch; margin:0 auto 18px}
+  .email-big{
+    font-size:clamp(1.25rem,4.4vw,2rem); font-weight:900; letter-spacing:-.01em; color:var(--ink); text-decoration:none;
+    border-bottom:4px solid var(--rouge); word-break:break-all; display:inline-block; padding:6px 2px; min-height:44px;
+  }
+  .email-big:hover{background:rgba(242,194,0,.45)}
+  footer{border-top:2px solid var(--line); margin-top:56px; padding:22px 0 34px}
+  footer .wrap{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+  footer p{margin:0; color:var(--ink-soft); font-size:.9rem}
+  .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">Riso<span class="r">presse</span><small data-fr="Impression risographique · Gatineau" data-en="Risograph printing · Gatineau">Impression risographique · Gatineau</small></a>
+    <nav class="main" aria-label="Navigation">
+      <a href="#services" data-fr="Services" data-en="Services">Services</a>
+      <a href="#couleurs" data-fr="Couleurs" data-en="Colours">Couleurs</a>
+      <a href="#formats" data-fr="Formats" data-en="Formats">Formats</a>
+      <a href="#exemples" data-fr="Exemples" data-en="Examples">Exemples</a>
+      <a href="#processus" data-fr="Processus" data-en="Process">Processus</a>
+      <a href="#projet" data-fr="Votre projet" data-en="Your project">Votre projet</a>
+      <a href="#activites" data-fr="Activités" data-en="Activities">Activités</a>
+      <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+      <span class="lang-toggle" role="group" aria-label="Langue / Language">
+        <button type="button" id="btn-fr" aria-pressed="true">FR</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid" style="grid-template-columns:1fr">
+      <div>
+        <p class="kicker"><i aria-hidden="true"></i><span data-fr="Atelier d'impression · Gatineau" data-en="Print studio · Gatineau">Atelier d'impression · Gatineau</span></p>
+        <h1>Riso&shy;presse<span style="color:var(--rouge)">.</span><br><span class="riso-word" data-fr="Imprimé en couleur, une couche à la fois." data-en="Printed in colour, one layer at a time.">Imprimé en couleur, une couche à la fois.</span></h1>
+        <p class="hero-sub" data-fr="Zines, affiches, cartes et papeterie imprimés à la risographe — vifs, texturés, jamais tout à fait pareils." data-en="Zines, posters, cards and stationery printed on a risograph — vivid, textured, never quite identical.">Zines, affiches, cartes et papeterie imprimés à la risographe — vifs, texturés, jamais tout à fait pareils.</p>
+        <p class="lede" data-fr="Risopresse est un petit atelier de risographie à Gatineau. La riso fonctionne comme une sérigraphie mécanisée : chaque couleur est imprimée séparément, avec une encre translucide qui se superpose aux autres. Résultat : des couleurs franches, un léger grain, un petit décalage charmant — et des séries abordables dès quelques dizaines d'exemplaires." data-en="Risopresse is a small risograph studio in Gatineau. A riso works like mechanized screen printing: each colour is printed separately, in a translucent ink that layers over the others. The result: bold colours, a soft grain, a charming bit of misregistration — and affordable runs starting at just a few dozen copies.">Risopresse est un petit atelier de risographie à Gatineau. La riso fonctionne comme une sérigraphie mécanisée : chaque couleur est imprimée séparément, avec une encre translucide qui se superpose aux autres. Résultat : des couleurs franches, un léger grain, un petit décalage charmant — et des séries abordables dès quelques dizaines d'exemplaires.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#projet" data-fr="Préparer votre projet ↓" data-en="Start your project ↓">Préparer votre projet ↓</a>
+          <a class="btn btn-ghost" href="#couleurs" data-fr="Voir les couleurs" data-en="See the colours">Voir les couleurs</a>
+        </div>
+        <ul class="hero-facts">
+          <li data-fr="12 couleurs en atelier" data-en="12 colours in the studio">12 couleurs en atelier</li>
+          <li data-fr="Image max 8,5 × 14 po" data-en="Max image 8.5 × 14 in">Image max 8,5 × 14 po</li>
+          <li data-fr="Idéal dès 30 copies" data-en="Best from 30 copies">Idéal dès 30 copies</li>
+          <li data-fr="Gatineau, Québec" data-en="Gatineau, Quebec">Gatineau, Québec</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head"><h2><span data-fr="Services" data-en="Services">Services</span> <span class="u-jaune" data-fr="d'impression" data-en="printing">d'impression</span></h2></div>
+      <p class="sec-lede" data-fr="Tout ce qui gagne à être imprimé en couleurs franches, en petite ou moyenne série. Chaque projet est imprimé couleur par couleur, puis fini à la main au besoin." data-en="Anything that shines in bold colour, in small or medium runs. Every project is printed colour by colour, then hand-finished when needed.">Tout ce qui gagne à être imprimé en couleurs franches, en petite ou moyenne série. Chaque projet est imprimé couleur par couleur, puis fini à la main au besoin.</p>
+      <div class="cards">
+        <article class="card" style="--accent:var(--jaune)">
+          <span class="tag" data-fr="Le classique" data-en="The classic">Le classique</span>
+          <h3 data-fr="Zines &amp; livrets" data-en="Zines &amp; booklets">Zines &amp; livrets</h3>
+          <p data-fr="Zines d'artiste, poésie, BD, fanzines et petits livrets. Impression des pages intérieures et de la couverture, pliage et agrafage — le format demi-lettre (5,5 × 8,5 po) est le favori." data-en="Artist zines, poetry, comics, fanzines and small booklets. Inside pages and covers printed, folded and stapled — half-letter (5.5 × 8.5 in) is the favourite format.">Zines d'artiste, poésie, BD, fanzines et petits livrets. Impression des pages intérieures et de la couverture, pliage et agrafage — le format demi-lettre (5,5 × 8,5 po) est le favori.</p>
+        </article>
+        <article class="card" style="--accent:var(--rouge)">
+          <span class="tag" data-fr="Grand format atelier" data-en="Studio's largest">Grand format atelier</span>
+          <h3 data-fr="Affiches &amp; prints d'art" data-en="Posters &amp; art prints">Affiches &amp; prints d'art</h3>
+          <p data-fr="Affiches d'événement, illustrations et prints d'art en couleurs, jusqu'à 8,5 × 14 po. Les superpositions créent des teintes impossibles à obtenir en impression numérique ordinaire." data-en="Event posters, illustrations and art prints in colour, up to 8.5 × 14 in. Overprinting creates shades you simply can't get from ordinary digital printing.">Affiches d'événement, illustrations et prints d'art en couleurs, jusqu'à 8,5 × 14 po. Les superpositions créent des teintes impossibles à obtenir en impression numérique ordinaire.</p>
+        </article>
+        <article class="card" style="--accent:var(--seafoam)">
+          <span class="tag" data-fr="Petits formats" data-en="Small formats">Petits formats</span>
+          <h3 data-fr="Cartes &amp; invitations" data-en="Cards &amp; invitations">Cartes &amp; invitations</h3>
+          <p data-fr="Cartes de souhaits, cartes postales, invitations, faire-part et cartes de remerciement. Plusieurs cartes sont imposées sur une même feuille, puis massicotées." data-en="Greeting cards, postcards, invitations, announcements and thank-you cards. Several cards are laid out on one sheet, then trimmed.">Cartes de souhaits, cartes postales, invitations, faire-part et cartes de remerciement. Plusieurs cartes sont imposées sur une même feuille, puis massicotées.</p>
+        </article>
+        <article class="card" style="--accent:var(--teal)">
+          <span class="tag" data-fr="Événements" data-en="Events">Événements</span>
+          <h3 data-fr="Flyers, programmes &amp; menus" data-en="Flyers, programs &amp; menus">Flyers, programmes &amp; menus</h3>
+          <p data-fr="Flyers de spectacle, programmes de soirée, menus, dépliants et signets. La riso rend une série de 100 à 500 exemplaires étonnamment économique par copie." data-en="Show flyers, evening programs, menus, leaflets and bookmarks. The riso makes a run of 100 to 500 copies surprisingly economical per copy.">Flyers de spectacle, programmes de soirée, menus, dépliants et signets. La riso rend une série de 100 à 500 exemplaires étonnamment économique par copie.</p>
+        </article>
+        <article class="card" style="--accent:var(--mauve)">
+          <span class="tag" data-fr="Papeterie" data-en="Stationery">Papeterie</span>
+          <h3 data-fr="Papeterie &amp; identité" data-en="Stationery &amp; identity">Papeterie &amp; identité</h3>
+          <p data-fr="En-têtes, cartes d'affaires (imposées), étiquettes, autocollants papier, emballages et inserts pour disques ou livres. Une identité qui se touche, pas juste qui se regarde." data-en="Letterheads, (gang-printed) business cards, labels, paper stickers, packaging and inserts for records or books. An identity you can touch, not just look at.">En-têtes, cartes d'affaires, étiquettes, autocollants papier, emballages et inserts pour disques ou livres. Une identité qui se touche, pas juste qui se regarde.</p>
+        </article>
+        <article class="card" style="--accent:var(--rouge)">
+          <span class="tag" data-fr="Coup de main" data-en="A helping hand">Coup de main</span>
+          <h3 data-fr="Accompagnement &amp; ateliers" data-en="Guidance &amp; workshops">Accompagnement &amp; ateliers</h3>
+          <p data-fr="Première fois en riso ? Aide à la préparation des fichiers (une couche par couleur), conseils couleurs et ateliers d'initiation au zine à Gatineau, sur demande." data-en="First time with riso? Help preparing your files (one layer per colour), colour advice, and introductory zine workshops in Gatineau, on request.">Première fois en riso ? Aide à la préparation des fichiers (une couche par couleur), conseils couleurs et ateliers d'initiation au zine à Gatineau, sur demande.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COULEURS -->
+  <section id="couleurs">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="u-sea" data-fr="Couleurs" data-en="Colours">Couleurs</span> <span data-fr="disponibles" data-en="available">disponibles</span></h2></div>
+      <p class="sec-lede" data-fr="Douze couleurs vivent à l'atelier. Les encres riso sont translucides : superposez-en deux et une troisième teinte apparaît. Les valeurs CMYK ci-dessous sont approximatives, pour vous aider à préparer vos fichiers et à simuler les couleurs à l'écran." data-en="Twelve colours live in the studio. Riso inks are translucent: layer two and a third shade appears. The CMYK values below are approximate, to help you prepare your files and simulate the colours on screen.">Douze couleurs vivent à l'atelier. Les encres riso sont translucides : superposez-en deux et une troisième teinte apparaît. Les valeurs CMYK ci-dessous sont approximatives, pour vous aider à préparer vos fichiers et à simuler les couleurs à l'écran.</p>
+      <div class="color-boxes">
+          <div class="color-box"><div class="fill" style="background:#ffe800"></div><div class="meta"><b data-fr="Jaune" data-en="Yellow">Jaune</b><span class="cmyk">CMYK 0 · 9 · 100 · 0</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#ffb511"></div><div class="meta"><b data-fr="Sunflower" data-en="Sunflower">Sunflower</b><span class="cmyk">CMYK 0 · 29 · 93 · 0</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#f2cdcf"></div><div class="meta"><b data-fr="Bisque" data-en="Bisque">Bisque</b><span class="cmyk">CMYK 0 · 15 · 15 · 5</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#ff665e"></div><div class="meta"><b data-fr="Rouge" data-en="Red">Rouge</b><span class="cmyk">CMYK 0 · 60 · 63 · 0</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#d2515e"></div><div class="meta"><b data-fr="Marine Red" data-en="Marine Red">Marine Red</b><span class="cmyk">CMYK 0 · 61 · 55 · 18</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#ff48b0"></div><div class="meta"><b data-fr="Fluo Pink *" data-en="Fluo Pink *">Fluo Pink *</b><span class="cmyk">CMYK 0 · 72 · 31 · 0</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#62c2b1"></div><div class="meta"><b data-fr="Sea Foam" data-en="Sea Foam">Sea Foam</b><span class="cmyk">CMYK 49 · 0 · 9 · 24</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#00a95c"></div><div class="meta"><b data-fr="Green" data-en="Green">Green</b><span class="cmyk">CMYK 100 · 0 · 45 · 34</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#00838a"></div><div class="meta"><b data-fr="Teal" data-en="Teal">Teal</b><span class="cmyk">CMYK 100 · 5 · 0 · 46</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#0078bf"></div><div class="meta"><b data-fr="Bleu" data-en="Blue">Bleu</b><span class="cmyk">CMYK 100 · 37 · 0 · 25</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#bb8b41"></div><div class="meta"><b data-fr="Flat Gold" data-en="Flat Gold">Flat Gold</b><span class="cmyk">CMYK 0 · 25 · 65 · 27</span></div></div>
+          <div class="color-box"><div class="fill" style="background:#ac936e"></div><div class="meta"><b data-fr="Gold *" data-en="Gold *">Gold *</b><span class="cmyk">CMYK 0 · 14 · 36 · 33</span></div></div>
+      </div>
+      <p class="color-note" data-fr="* Gold et Fluo Pink : disponibles selon le projet — ce sont des couleurs capricieuses, qui sèchent vite. Parlez-nous de votre idée !" data-en="* Gold and Fluo Pink: available depending on the project — they are finicky colours that dry fast. Tell us about your idea!">* Gold et Fluo Pink : disponibles selon le projet — ce sont des couleurs capricieuses, qui sèchent vite. Parlez-nous de votre idée !</p>
+
+    </div>
+  </section>
+
+
+  <!-- FORMATS -->
+  <section id="formats">
+    <div class="wrap">
+      <div class="sec-head"><h2><span data-fr="Formats &amp;" data-en="Formats &amp;">Formats &amp;</span> <span class="u-teal" data-fr="spécifications" data-en="specs">spécifications</span></h2></div>
+      <p class="sec-lede" data-fr="La machine de l'atelier est une Riso EZ220U. Voici ses limites — et comment préparer un fichier qui en tire le meilleur." data-en="The studio machine is a Riso EZ220U. Here are its limits — and how to prepare a file that gets the best out of it.">La machine de l'atelier est une Riso EZ220U. Voici ses limites — et comment préparer un fichier qui en tire le meilleur.</p>
+
+      <div class="spec-grid">
+        <div class="spec">
+          <h3 data-fr="Image maximale" data-en="Maximum image">Image maximale</h3>
+          <p class="big">8,5 × 14 <span data-fr="po" data-en="in">po</span></p>
+          <p data-fr="Zone d'image maximale : 8,5 × 14 po (216 × 356 mm), soit le format Légal. En pratique, prévoyez une marge blanche d'environ 10 mm tout autour de votre visuel — la riso n'imprime pas à fond perdu (bord à bord)." data-en="Maximum image area: 8.5 × 14 in (216 × 356 mm), i.e. Legal size. In practice, allow a white margin of about 10 mm (⅜ in) all around your artwork — the riso does not print full-bleed (edge to edge).">Zone d'image maximale : 8,5 × 14 po (216 × 356 mm), soit le format Légal. En pratique, prévoyez une marge blanche d'environ 10 mm tout autour de votre visuel — la riso n'imprime pas à fond perdu (bord à bord).</p>
+          <div class="format-visual" aria-hidden="true">
+            <div class="sheet sheet-legal"><span class="inner"></span><span>8,5 × 14<small data-fr="Légal — max" data-en="Legal — max">Légal — max</small></span></div>
+            <div class="sheet sheet-letter"><span class="inner"></span><span>8,5 × 11<small data-fr="Lettre" data-en="Letter">Lettre</small></span></div>
+            <div class="sheet sheet-half"><span class="inner"></span><span>5,5 × 8,5<small data-fr="Demi-lettre (zines)" data-en="Half-letter (zines)">Demi-lettre (zines)</small></span></div>
+          </div>
+        </div>
+        <div class="spec">
+          <h3 data-fr="Formats courants" data-en="Common formats">Formats courants</h3>
+          <ul>
+            <li><b>8,5 × 14 po</b> — <span data-fr="affiches longues, dépliants" data-en="long posters, leaflets">affiches longues, dépliants</span></li>
+            <li><b>8,5 × 11 po</b> — <span data-fr="affiches, flyers, pages de zine" data-en="posters, flyers, zine pages">affiches, flyers, pages de zine</span></li>
+            <li><b>5,5 × 8,5 po</b> — <span data-fr="zines pliés, cartes, livrets" data-en="folded zines, cards, booklets">zines pliés, cartes, livrets</span></li>
+            <li><b>4,25 × 5,5 po</b> — <span data-fr="mini-zines, cartes postales" data-en="mini-zines, postcards">mini-zines, cartes postales</span></li>
+            <li data-fr="Tout format plus petit découpé dans ces feuilles est possible." data-en="Any smaller format trimmed from these sheets is possible.">Tout format plus petit découpé dans ces feuilles est possible.</li>
+          </ul>
+        </div>
+        <div class="spec">
+          <h3 data-fr="Papiers" data-en="Papers">Papiers</h3>
+          <p data-fr="La riso aime les papiers mats et non couchés : l'encre y pénètre et sèche sans briller. Papiers blancs, crème et quelques papiers de couleur sont gardés en atelier ; vous pouvez aussi apporter le vôtre (à valider ensemble avant impression). Les papiers glacés ou couchés ne conviennent pas." data-en="The riso loves matte, uncoated papers: the ink sinks in and dries without shine. White, cream and a few coloured papers are stocked in the studio; you can also bring your own (we'll check it together before printing). Glossy or coated papers don't work.">La riso aime les papiers mats et non couchés : l'encre y pénètre et sèche sans briller. Papiers blancs, crème et quelques papiers de couleur sont gardés en atelier ; vous pouvez aussi apporter le vôtre (à valider ensemble avant impression). Les papiers glacés ou couchés ne conviennent pas.</p>
+        </div>
+        <div class="spec">
+          <h3 data-fr="Préparer vos fichiers" data-en="Preparing your files">Préparer vos fichiers</h3>
+          <ul>
+            <li data-fr="Un fichier par couleur : PDF ou image en niveaux de gris (noir = encre à 100 %)." data-en="One file per colour: a grayscale PDF or image (black = 100% ink).">Un fichier par couleur : PDF ou image en niveaux de gris (noir = encre à 100 %).</li>
+            <li data-fr="Résolution : 300 dpi à la taille d'impression." data-en="Resolution: 300 dpi at print size.">Résolution : 300 dpi à la taille d'impression.</li>
+            <li data-fr="Pensez en couches : dessinez chaque couleur séparément, comme des pochoirs." data-en="Think in layers: draw each colour separately, like stencils.">Pensez en couches : dessinez chaque couleur séparément, comme des pochoirs.</li>
+            <li data-fr="Évitez les très grands aplats 100 % uniformes et les textes minuscules en plusieurs couleurs." data-en="Avoid huge, perfectly flat 100% solids and tiny multi-colour text.">Évitez les très grands aplats 100 % uniformes et les textes minuscules en plusieurs couleurs.</li>
+            <li data-fr="Pas de fichier prêt ? Écrivez-nous : un coup de main à la préparation fait partie du service." data-en="No print-ready file? Write to us: file prep help is part of the service.">Pas de fichier prêt ? Écrivez-nous : un coup de main à la préparation fait partie du service.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXEMPLES -->
+  <section id="exemples">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="u-jaune" data-fr="Exemples" data-en="Examples">Exemples</span> <span data-fr="de projets" data-en="of projects">de projets</span></h2></div>
+      <p class="sec-lede" data-fr="Voilà quelques exemples de projets imprimés sur la Riso à l'atelier : livres, zines, prints d'art et planches de bande dessinée. C'est ce grain, ces couleurs franches et ces petites imperfections qui font le charme du procédé." data-en="Here are a few examples of projects printed on the Riso in the studio: books, zines, art prints and comic pages. That grain, those bold colours and those small imperfections are the charm of the process.">Voilà quelques exemples de projets imprimés sur la Riso à l'atelier : livres, zines, prints d'art et planches de bande dessinée. C'est ce grain, ces couleurs franches et ces petites imperfections qui font le charme du procédé.</p>
+      <div class="exemples-grid">
+        <figure class="exemple" style="margin:0"><img src="images/cranologie.webp" alt="Crânologie — Mort dans la vie, livre de Jonathan Fortier" data-fr-alt="Crânologie — Mort dans la vie, livre de Jonathan Fortier" data-en-alt="Crânologie — Mort dans la vie, a book by Jonathan Fortier" loading="lazy"><figcaption data-fr="Livre — couverture en rose fluo" data-en="Book — fluorescent pink cover">Livre — couverture en rose fluo</figcaption></figure>
+        <figure class="exemple" style="margin:0"><img src="images/beau-en-dedans.webp" alt="Beau en dedans, beau en dehors, zine de Jonathan Fortier" data-fr-alt="Beau en dedans, beau en dehors, zine de Jonathan Fortier" data-en-alt="Beau en dedans, beau en dehors, a zine by Jonathan Fortier" loading="lazy"><figcaption data-fr="Zine — Sea foam - Teal" data-en="Zine — Sea foam - Teal">Zine — vert, jaune et rose fluo</figcaption></figure>
+        <figure class="exemple" style="margin:0"><img src="images/print-multicolore.webp" alt="Print riso multicolore, personnages jaunes et roses" data-fr-alt="Print riso multicolore, personnages jaunes et roses" data-en-alt="Multicolour riso print, yellow and pink characters" loading="lazy"><figcaption data-fr="Print d'art multicolore" data-en="Multicolour art print">Print d'art multicolore</figcaption></figure>
+        <figure class="exemple" style="margin:0"><img src="images/planche-bd.webp" alt="Planche de bande dessinée imprimée en deux couleurs" data-fr-alt="Planche de bande dessinée imprimée en deux couleurs" data-en-alt="Comic page printed in two colours" loading="lazy"><figcaption data-fr="Planche de BD en deux couleurs" data-en="Two-colour comic page">Planche de BD en deux couleurs</figcaption></figure>
+        <figure class="exemple" style="margin:0"><img src="images/mur-atelier.webp" alt="Mur de l'atelier couvert de prints riso" data-fr-alt="Mur de l'atelier couvert de prints riso" data-en-alt="Studio wall covered with riso prints" loading="lazy"><figcaption data-fr="Le mur de l'atelier" data-en="The studio wall">Le mur de l'atelier</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSUS -->
+  <section id="processus">
+    <div class="wrap">
+      <div class="sec-head"><h2><span data-fr="Comment" data-en="How it">Comment</span> <span class="u-rouge" data-fr="ça marche" data-en="works">ça marche</span></h2></div>
+      <p class="sec-lede" data-fr="Comment ça marche la Riso et comment faire affaire avec Risopresse!" data-en="How does a Riso Works, and how to do business with us!">De votre idée à la pile de papier, en quatre étapes simples.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3 data-fr="Écrivez-nous" data-en="Write to us">Écrivez-nous</h3><p data-fr="Décrivez le projet : quoi, combien d'exemplaires, quelles couleurs, pour quand. Utilisez l'outil « Mon projet » plus bas ou un simple courriel." data-en="Describe the project: what, how many copies, which colours, by when. Use the “My project” tool below or a plain email.">Décrivez le projet : quoi, combien d'exemplaires, quelles couleurs, pour quand. Utilisez l'outil « Mon projet » plus bas ou un simple courriel.</p></div>
+        <div class="step"><div class="num">2</div><h3 data-fr="Devis &amp; fichiers" data-en="Quote &amp; files">Devis &amp; fichiers</h3><p data-fr="Vous recevez un devis sur mesure — selon couleurs, quantité, papier et finition, jamais un prix inventé d'avance. On valide ensuite vos fichiers, une couche par couleur." data-en="You get a custom quote — based on colours, quantity, paper and finishing, never a made-up price in advance. Then we check your files, one layer per colour.">Vous recevez un devis sur mesure — selon couleurs, quantité, papier et finition. On valide ensuite vos fichiers, une couche par couleur.</p></div>
+        <div class="step"><div class="num">3</div><h3 data-fr="Masters &amp; épreuves" data-en="Masters &amp; proofs">Masters &amp; épreuves</h3><p data-fr="Un master (pochoir) est gravé pour chaque couleur, puis quelques épreuves sont tirées pour vérifier l'allure et les superpositions." data-en="A master (stencil) is burned for each colour, then a few proofs are pulled to check the look and the overlaps.">Un master (pochoir) est gravé pour chaque couleur, puis quelques épreuves sont tirées pour vérifier l'allure et les superpositions.</p></div>
+        <div class="step"><div class="num">4</div><h3 data-fr="Impression &amp; finition" data-en="Printing &amp; finishing">Impression &amp; finition</h3><p data-fr="La série roule, couleur par couleur, avec séchage entre les passages. Pliage, agrafage ou massicotage selon le projet — puis cueillette à l'atelier ou envoi." data-en="The run rolls, colour by colour, drying between passes. Folding, stapling or trimming as needed — then pickup at the studio or shipping.">La série roule, couleur par couleur, avec séchage entre les passages. Pliage, agrafage ou massicotage selon le projet — puis cueillette à l'atelier ou envoi.</p></div>
+      </div>
+
+<p class="sec-lede" data-fr="Voyez comment ça fonctionne la Riso, ces possibilitées et ces limitations (qui sont aussi des possibilitées quand tu y pense!)" data-en="How does a Riso Works, and how to do business with us!">Voyez comment ça fonctionne la Riso, ces possibilitées et ces limitations (qui sont aussi des possibilitées quand tu y pense!)</p>
+
+
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=3KqQID5Dx_M" target="_blank" rel="noopener"><span data-fr="▶ Voir un tutoriel vidéo sur la riso (YouTube)" data-en="▶ Watch a riso tutorial video (YouTube)">▶ Voir un tutoriel vidéo sur la riso (YouTube)</span></a></p>
+    </div>
+  </section>
+
+  <!-- PROJET / BUILDER -->
+  <section id="projet">
+    <div class="wrap">
+      <div class="sec-head"><h2><span data-fr="Préparez" data-en="Build">Préparez</span> <span class="u-mauve" data-fr="votre projet" data-en="your project brief">votre projet</span></h2></div>
+      <p class="sec-lede" data-fr="Composez votre demande en quelques clics : l'outil génère un résumé clair, prêt à envoyer par courriel. Aucun prix n'est affiché ici — chaque projet reçoit un devis sur mesure selon le papier, la finition et les délais." data-en="Put your request together in a few clicks: the tool generates a clear summary, ready to send by email. No prices are shown here — every project gets a custom quote based on paper, finishing and timing.">Composez votre demande en quelques clics : l'outil génère un résumé clair, prêt à envoyer par courriel. Aucun prix n'est affiché ici — chaque projet reçoit un devis sur mesure selon le papier, la finition et les délais.</p>
+
+      <div class="builder">
+        <div>
+          <div class="field">
+            <label for="sel-type" data-fr="Type de projet" data-en="Project type">Type de projet</label>
+            <select id="sel-type">
+              <option value="zine" data-fr="Zine / livret" data-en="Zine / booklet">Zine / livret</option>
+              <option value="affiche" data-fr="Affiche / print d'art" data-en="Poster / art print">Affiche / print d'art</option>
+              <option value="carte" data-fr="Cartes / invitations" data-en="Cards / invitations">Cartes / invitations</option>
+              <option value="flyer" data-fr="Flyers / programmes / menus" data-en="Flyers / programs / menus">Flyers / programmes / menus</option>
+              <option value="papeterie" data-fr="Papeterie / étiquettes / inserts" data-en="Stationery / labels / inserts">Papeterie / étiquettes / inserts</option>
+              <option value="autre" data-fr="Autre chose" data-en="Something else">Autre chose</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sel-format" data-fr="Format" data-en="Format">Format</label>
+            <select id="sel-format">
+              <option value="legal" data-fr="8,5 × 14 po — Légal (max)" data-en="8.5 × 14 in — Legal (max)">8,5 × 14 po — Légal (max)</option>
+              <option value="lettre" selected data-fr="8,5 × 11 po — Lettre" data-en="8.5 × 11 in — Letter">8,5 × 11 po — Lettre</option>
+              <option value="demi" data-fr="5,5 × 8,5 po — Demi-lettre" data-en="5.5 × 8.5 in — Half-letter">5,5 × 8,5 po — Demi-lettre</option>
+              <option value="mini" data-fr="4,25 × 5,5 po — Mini" data-en="4.25 × 5.5 in — Mini">4,25 × 5,5 po — Mini</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="flabel" id="lbl-colors" data-fr="Couleurs au choix" data-en="Colours of your choice">Couleurs au choix</span>
+            <div class="chips" role="group" aria-labelledby="lbl-colors" id="builder-colors">
+              <button type="button" class="chip" data-bcolor="jaune" aria-pressed="true"><i style="background:#ffe800"></i><span data-fr="Jaune" data-en="Yellow">Jaune</span></button>
+              <button type="button" class="chip" data-bcolor="sunflower" aria-pressed="false"><i style="background:#ffb511"></i><span data-fr="Sunflower" data-en="Sunflower">Sunflower</span></button>
+              <button type="button" class="chip" data-bcolor="bisque" aria-pressed="false"><i style="background:#f2cdcf"></i><span data-fr="Bisque" data-en="Bisque">Bisque</span></button>
+              <button type="button" class="chip" data-bcolor="rouge" aria-pressed="false"><i style="background:#ff665e"></i><span data-fr="Rouge" data-en="Red">Rouge</span></button>
+              <button type="button" class="chip" data-bcolor="marinered" aria-pressed="false"><i style="background:#d2515e"></i><span data-fr="Marine Red" data-en="Marine Red">Marine Red</span></button>
+              <button type="button" class="chip" data-bcolor="fluopink" aria-pressed="false"><i style="background:#ff48b0"></i><span data-fr="Fluo Pink *" data-en="Fluo Pink *">Fluo Pink *</span></button>
+              <button type="button" class="chip" data-bcolor="seafoam" aria-pressed="false"><i style="background:#62c2b1"></i><span data-fr="Sea Foam" data-en="Sea Foam">Sea Foam</span></button>
+              <button type="button" class="chip" data-bcolor="green" aria-pressed="false"><i style="background:#00a95c"></i><span data-fr="Green" data-en="Green">Green</span></button>
+              <button type="button" class="chip" data-bcolor="teal" aria-pressed="true"><i style="background:#00838a"></i><span data-fr="Teal" data-en="Teal">Teal</span></button>
+              <button type="button" class="chip" data-bcolor="bleu" aria-pressed="false"><i style="background:#0078bf"></i><span data-fr="Bleu" data-en="Blue">Bleu</span></button>
+              <button type="button" class="chip" data-bcolor="flatgold" aria-pressed="false"><i style="background:#bb8b41"></i><span data-fr="Flat Gold" data-en="Flat Gold">Flat Gold</span></button>
+              <button type="button" class="chip" data-bcolor="gold" aria-pressed="false"><i style="background:#ac936e"></i><span data-fr="Gold *" data-en="Gold *">Gold *</span></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="flabel" id="lbl-finish" data-fr="Finition" data-en="Finishing">Finition</span>
+            <div class="chips" role="group" aria-labelledby="lbl-finish" id="builder-finish">
+              <button type="button" class="chip" data-finish="aucune" aria-pressed="true"><span data-fr="Feuilles simples" data-en="Flat sheets">Feuilles simples</span></button>
+              <button type="button" class="chip" data-finish="coupe" aria-pressed="false"><span data-fr="Massicotage" data-en="Trimming">Massicotage</span></button>
+              <button type="button" class="chip" data-finish="pliage" aria-pressed="false"><span data-fr="Pliage" data-en="Folding">Pliage</span></button>
+              <button type="button" class="chip" data-finish="agrafage" aria-pressed="false"><span data-fr="Pliage + agrafage (livret)" data-en="Fold + staple (booklet)">Pliage + agrafage (livret)</span></button>
+              
+            </div>
+
+          <div class="field">
+            <label for="qty" data-fr="Nombre d'exemplaires" data-en="Number of copies">Nombre d'exemplaires</label>
+            <input type="range" id="qty" min="10" max="500" step="10" value="100">
+            <div class="range-row"><span>10</span><span class="range-val" id="qty-val">100</span><span>500</span></div>
+            <p style="margin:8px 0 0; color:var(--ink-soft); font-size:.88rem" data-fr="Note: la riso devient très économique dès 30 copies par couleur, grâce au master. Exemple de prix: 200 flyers lettre, 2 couleurs : à partir de 100$.
+100 affiches 11 × 17 (8.5 x 11 Imprimé), 2 couleurs : à partir de 120$.
+Zine 50 exemplaires, 16 pages, 2 couleurs : à partir de 285$." data-en="Note: riso becomes very economical from 30 copies per colour up, thanks to the master. Price examples: 200 letter-size flyers, 2 colours: from $100.
+100 posters 11 × 17 (8.5 × 11 printed area), 2 colours: from $120.
+Zine, 50 copies, 16 pages, 2 colours: from $285.">Astuce : la riso devient très économique dès 30 copies par couleur, grâce au master.</p>
+          </div>
+
+          </div>
+        </div>
+        <div>
+          <div class="summary" aria-live="polite">
+            <h3 data-fr="Votre demande" data-en="Your request">Votre demande</h3>
+            <ul id="summary-list"></ul>
+            <p class="note" data-fr="Envoyez ce résumé à risopresse@gmail.com : vous recevrez un devis sur mesure, sans engagement." data-en="Send this summary to risopresse@gmail.com: you'll get a custom quote, no strings attached.">Envoyez ce résumé à risopresse@gmail.com : vous recevrez un devis sur mesure, sans engagement.</p>
+          </div>
+          <div class="builder-actions">
+            <a class="btn btn-primary btn-small" id="mailto-btn" href="mailto:risopresse@gmail.com"><span data-fr="Ouvrir dans mon courriel" data-en="Open in my email">Ouvrir dans mon courriel</span></a>
+            <button type="button" class="btn btn-ghost btn-small" id="copy-btn"><span data-fr="Copier le résumé" data-en="Copy the summary">Copier le résumé</span></button>
+            <span class="copied" id="copied-msg" hidden data-fr="Copié !" data-en="Copied!">Copié !</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head"><h2><span data-fr="Questions" data-en="Questions">Questions</span> <span class="u-jaune" data-fr="fréquentes" data-en="frequently asked">fréquentes</span></h2></div>
+      <div style="height:14px"></div>
+      <details>
+        <summary data-fr="Combien ça coûte ?" data-en="How much does it cost?">Combien ça coûte ?</summary>
+        <p data-fr="Ça dépend du nombre de couleurs, d'exemplaires, du papier et de la finition — chaque couleur demande son propre master et son passage sur la machine. Écrivez-nous avec votre projet : le devis est gratuit, sur mesure, et sans engagement." data-en="It depends on the number of colours, copies, the paper and the finishing — each colour needs its own master and its own pass through the machine. Write to us with your project: quotes are free, custom, and non-binding.">Ça dépend du nombre de couleurs, d'exemplaires, du papier et de la finition — chaque couleur demande son propre master et son passage sur la machine. Écrivez-nous avec votre projet : le devis est gratuit, sur mesure, et sans engagement.</p>
+      </details>
+      <details>
+        <summary data-fr="Quel est le minimum d'exemplaires ?" data-en="What's the minimum run?">Quel est le minimum d'exemplaires ?</summary>
+        <p data-fr="Techniquement, on peut imprimer très petit — mais le master de chaque couleur rend la riso vraiment intéressante dès 30 copies ou plus par couleur. En dessous, on vous le dira franchement si une autre technique convient mieux." data-en="Technically we can print very small runs — but each colour's master makes riso truly worthwhile from about 30 copies per colour up. Below that, we'll tell you honestly if another technique fits better.">Techniquement, on peut imprimer très petit — mais le master de chaque couleur rend la riso vraiment intéressante dès 30 copies ou plus par couleur. En dessous, on vous le dira franchement si une autre technique convient mieux.</p>
+      </details>
+      <details>
+        <summary data-fr="Puis-je imprimer une photo ?" data-en="Can I print a photo?">Puis-je imprimer une photo ?</summary>
+        <p data-fr="Oui, en trame (demi-teintes) : la photo est convertie en points, comme une photocopie artistique. Elle aura un rendu graphique et texturé, pas lisse comme un tirage photo — c'est souvent exactement l'effet recherché. On peut combiner 2 ou 3 couleurs pour des effets duotone/tritone." data-en="Yes, as a halftone: the photo is converted to dots, like an artful photocopy. It will look graphic and textured, not smooth like a photo print — which is often exactly the effect people want. We can combine 2 or 3 colours for duotone/tritone effects.">Oui, en trame (demi-teintes) : la photo est convertie en points, comme une photocopie artistique. Elle aura un rendu graphique et texturé, pas lisse comme un tirage photo — c'est souvent exactement l'effet recherché. On peut combiner 2 ou 3 couleurs pour des effets duotone/tritone.</p>
+      </details>
+      <details>
+        <summary data-fr="Puis-je apporter mon propre papier ?" data-en="Can I bring my own paper?">Puis-je apporter mon propre papier ?</summary>
+        <p data-fr="Souvent oui, s'il est mat, non couché et dans les formats acceptés (max 8,5 × 14 po). Envoyez-nous sa description ou apportez un échantillon : on valide avant d'imprimer, pour éviter les mauvaises surprises." data-en="Often yes, if it's matte, uncoated and within the accepted sizes (max 8.5 × 14 in). Send us its description or bring a sample: we'll check it before printing, to avoid surprises.">Souvent oui, s'il est mat, non couché et dans les formats acceptés (max 8,5 × 14 po). Envoyez-nous sa description ou apportez un échantillon : on valide avant d'imprimer, pour éviter les mauvaises surprises.</p>
+      </details>
+      <details>
+        <summary data-fr="Quels sont les délais ?" data-en="What are the turnaround times?">Quels sont les délais ?</summary>
+        <p data-fr="Ça varie selon la taille du projet, le nombre de couleurs et l'horaire de l'atelier — l'encre demande aussi son temps de séchage entre les passages. Dites-nous votre date limite dès le premier courriel : on vous répondra avec un échéancier réaliste." data-en="It varies with the size of the project, the number of colours and the studio's schedule — the ink also needs drying time between passes. Tell us your deadline in your first email: we'll reply with a realistic timeline.">Ça varie selon la taille du projet, le nombre de couleurs et l'horaire de l'atelier — l'encre demande aussi son temps de séchage entre les passages. Dites-nous votre date limite dès le premier courriel : on vous répondra avec un échéancier réaliste.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ACTIVITÉS -->
+  <section id="activites">
+    <div class="wrap">
+      <div class="sec-head"><h2><span class="u-rouge" data-fr="Activités" data-en="Activities">Activités</span> <span data-fr="de groupe" data-en="for groups">de groupe</span></h2></div>
+      <p class="sec-lede" data-fr="Des ateliers pour 5 à 6 personnes, centrés sur la collaboration et le plaisir d'imprimer ensemble. Matériel inclus, aucune expérience requise : on dessine, on superpose les couleurs et on repart avec ses prints. Écrivez-nous pour réserver une date et recevoir les détails." data-en="Workshops for 5 to 6 people, centred on collaboration and the joy of printing together. Materials included, no experience needed: we draw, layer colours, and leave with our prints. Write to us to book a date and get the details.">Des ateliers pour 5 à 6 personnes, centrés sur la collaboration et le plaisir d'imprimer ensemble. Matériel inclus, aucune expérience requise : on dessine, on superpose les couleurs et on repart avec ses prints. Écrivez-nous pour réserver une date et recevoir les détails.</p>
+      <div class="cards cards-2">
+        <article class="card" style="--accent:var(--rouge)">
+          <span class="tag" data-fr="Collaboration totale" data-en="Full collaboration">Collaboration totale</span>
+          <h3 data-fr="L'affiche en relais" data-en="The relay poster">L'affiche en relais</h3>
+          <p data-fr="Une seule affiche collective en 2 couleurs, image 8,5 × 14 po sur feuille 11 × 17. Chacun dessine sa zone en ne voyant que le bord de celle du voisin, façon cadavre exquis, puis le groupe imprime les deux couches ensemble. Chacun repart avec 5 affiches signées par tout le groupe." data-en="One collective poster in 2 colours, 8.5 × 14 in image on an 11 × 17 sheet. Each person draws their zone seeing only the edge of their neighbour's, exquisite-corpse style, then the group prints both layers together. Everyone leaves with 5 posters signed by the whole group.">Une seule affiche collective en 2 couleurs, image 8,5 × 14 po sur feuille 11 × 17. Chacun dessine sa zone en ne voyant que le bord de celle du voisin, façon cadavre exquis, puis le groupe imprime les deux couches ensemble. Chacun repart avec 5 affiches signées par tout le groupe.</p>
+          <p class="duree" data-fr="2 h 30 · groupes de 5 à 6" data-en="2.5 hrs · groups of 5 to 6">2 h 30 · groupes de 5 à 6</p>
+        </article>
+        <article class="card" style="--accent:var(--teal)">
+          <span class="tag" data-fr="Le produit fini" data-en="The finished product">Le produit fini</span>
+          <h3 data-fr="Mini-zine collectif" data-en="Collective mini-zine">Mini-zine collectif</h3>
+          <p data-fr="Le groupe choisit un thème, chacun crée une page, la couverture se fait ensemble. Impression en 2 couleurs, puis pliage et assemblage en groupe. Chacun repart avec 8 à 10 zines, prêts à distribuer." data-en="The group picks a theme, each person creates a page, and the cover is made together. Printed in 2 colours, then folded and assembled as a group. Everyone leaves with 8 to 10 zines, ready to share.">Le groupe choisit un thème, chacun crée une page, la couverture se fait ensemble. Impression en 2 couleurs, puis pliage et assemblage en groupe. Chacun repart avec 8 à 10 zines, prêts à distribuer.</p>
+          <p class="duree" data-fr="3 h · groupes de 5 à 6" data-en="3 hrs · groups of 5 to 6">3 h · groupes de 5 à 6</p>
+        </article>
+        <article class="card" style="--accent:var(--jaune)">
+          <span class="tag" data-fr="Chacun son print" data-en="Your own print">Chacun son print</span>
+          <h3 data-fr="Print duo-tone et échange" data-en="Duo-tone print & swap">Print duo-tone et échange</h3>
+          <p data-fr="Chacun crée son image 8,5 × 11 po en 2 couleurs : dessin de la première couche, traçage de la deuxième à la plaquette lumineuse. Édition de 15 exemplaires, puis échange final — tout le monde repart avec un print de chaque participant." data-en="Each person creates an 8.5 × 11 in image in 2 colours: drawing the first layer, tracing the second on a light box. An edition of 15, then a final swap — everyone leaves with a print from each participant.">Chacun crée son image 8,5 × 11 po en 2 couleurs : dessin de la première couche, traçage de la deuxième à la plaquette lumineuse. Édition de 15 exemplaires, puis échange final — tout le monde repart avec un print de chaque participant.</p>
+          <p class="duree" data-fr="2 h · groupes de 5 à 6" data-en="2 hrs · groups of 5 to 6">2 h · groupes de 5 à 6</p>
+        </article>
+        <article class="card" style="--accent:var(--seafoam)">
+          <span class="tag" data-fr="Format libre" data-en="Open format">Format libre</span>
+          <h3 data-fr="Soirée jam riso" data-en="Riso jam night">Soirée jam riso</h3>
+          <p data-fr="Une soirée d'impression libre et encadrée : 2 couleurs annoncées d'avance, chacun apporte une image ou la crée sur place, dessin, collage ou texte, et on imprime à tour de rôle. Idéal pour tester des idées et repartir avec ses tirages de la soirée." data-en="A relaxed, guided open-printing evening: 2 colours announced ahead of time, each person brings an image or creates one on the spot, drawing, collage or text, and we print in turn. Perfect for testing ideas and leaving with your prints from the night.">Une soirée d'impression libre et encadrée : 2 couleurs annoncées d'avance, chacun apporte une image ou la crée sur place, dessin, collage ou texte, et on imprime à tour de rôle. Idéal pour tester des idées et repartir avec ses tirages de la soirée.</p>
+          <p class="duree" data-fr="2 h · groupes de 5 à 6" data-en="2 hrs · groups of 5 to 6">2 h · groupes de 5 à 6</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2 data-fr="Un projet en tête ?" data-en="Got a project in mind?">Un projet en tête ?</h2>
+        <p data-fr="Écrivez-nous avec deux ou trois phrases sur votre idée — quoi, combien, quelles couleurs, pour quand. Réponse avec devis sur mesure et conseils fichiers, sans engagement." data-en="Write to us with two or three sentences about your idea — what, how many, which colours, by when. You'll get a custom quote and file advice back, no strings attached.">Écrivez-nous avec deux ou trois phrases sur votre idée — quoi, combien, quelles couleurs, pour quand. Réponse avec devis sur mesure et conseils fichiers, sans engagement.</p>
+        <a class="email-big" href="mailto:risopresse@gmail.com?subject=Projet%20riso%20%2F%20Riso%20project">risopresse@gmail.com</a>
+        <p style="margin-top:18px">
+          <span class="mono" style="font-size:.85rem" data-fr="Atelier à Gatineau, Québec" data-en="Studio in Gatineau, Quebec">Atelier à Gatineau, Québec</span>
+        </p>
+        <div class="cta-row" style="justify-content:center">
+          <a class="btn btn-primary" href="#projet" data-fr="Préparer ma demande" data-en="Build my request">Préparer ma demande</a>
+          <button type="button" class="btn btn-ghost" id="copy-email-btn"><span data-fr="Copier l'adresse courriel" data-en="Copy the email address">Copier l'adresse courriel</span></button>
+          <span class="copied" id="copied-email-msg" hidden data-fr="Adresse copiée !" data-en="Address copied!">Adresse copiée !</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Risopresse</b> · <span data-fr="Impression risographique à Gatineau — 12 couleurs, ateliers de groupe." data-en="Risograph printing in Gatineau — 12 colours, group workshops.">Impression risographique à Gatineau — 12 couleurs, ateliers de groupe.</span></p>
+    <p class="mono">© 2026 Risopresse · risopresse@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var lang = "fr";
+
+  var COLOR_HEX = { jaune:"#ffe800", sunflower:"#ffb511", bisque:"#f2cdcf", rouge:"#ff665e", marinered:"#d2515e", fluopink:"#ff48b0", seafoam:"#62c2b1", green:"#00a95c", teal:"#00838a", bleu:"#0078bf", flatgold:"#bb8b41", gold:"#ac936e" };
+  var COLOR_NAME = {
+    fr: { jaune:"Jaune", sunflower:"Sunflower", bisque:"Bisque", rouge:"Rouge", marinered:"Marine Red", fluopink:"Fluo Pink *", seafoam:"Sea Foam", green:"Green", teal:"Teal", bleu:"Bleu", flatgold:"Flat Gold", gold:"Gold *" },
+    en: { jaune:"Yellow", sunflower:"Sunflower", bisque:"Bisque", rouge:"Red", marinered:"Marine Red", fluopink:"Fluo Pink *", seafoam:"Sea Foam", green:"Green", teal:"Teal", bleu:"Blue", flatgold:"Flat Gold", gold:"Gold *" }
+  };
+  var TYPE_LABEL = {
+    fr: { zine:"Zine / livret", affiche:"Affiche / print d'art", carte:"Cartes / invitations", flyer:"Flyers / programmes / menus", papeterie:"Papeterie / étiquettes / inserts", autre:"Autre chose" },
+    en: { zine:"Zine / booklet", affiche:"Poster / art print", carte:"Cards / invitations", flyer:"Flyers / programs / menus", papeterie:"Stationery / labels / inserts", autre:"Something else" }
+  };
+  var FORMAT_LABEL = {
+    fr: { legal:"8,5 × 14 po — Légal (max)", lettre:"8,5 × 11 po — Lettre", demi:"5,5 × 8,5 po — Demi-lettre", mini:"4,25 × 5,5 po — Mini" },
+    en: { legal:"8.5 × 14 in — Legal (max)", lettre:"8.5 × 11 in — Letter", demi:"5.5 × 8.5 in — Half-letter", mini:"4.25 × 5.5 in — Mini" }
+  };
+  var FINISH_LABEL = {
+    fr: { aucune:"Feuilles simples", coupe:"Massicotage", pliage:"Pliage", agrafage:"Pliage + agrafage (livret)" },
+    en: { aucune:"Flat sheets", coupe:"Trimming", pliage:"Folding", agrafage:"Fold + staple (booklet)" }
+  };
+  var STR = {
+    fr: {
+      type:"Projet", format:"Format", colors:"Couleurs", copies:"Exemplaires", finish:"Finition",
+      colorWord:function(n){ return n>1 ? "couleurs" : "couleur"; },
+      subject:"Projet riso — demande de devis",
+      intro:"Bonjour Risopresse,",
+      outro:"Merci ! J'aimerais recevoir un devis sur mesure.",
+      atelier:"atelier"
+    },
+    en: {
+      type:"Project", format:"Format", colors:"Colours", copies:"Copies", finish:"Finishing",
+      colorWord:function(n){ return n>1 ? "colours" : "colour"; },
+      subject:"Riso project — quote request",
+      intro:"Hello Risopresse,",
+      outro:"Thank you! I'd like a custom quote, please.",
+      atelier:"studio"
+    }
+  };
+
+  /* ---------- Language ---------- */
+  function setLang(next){
+    lang = next;
+    document.documentElement.lang = lang;
+    document.getElementById("btn-fr").setAttribute("aria-pressed", lang==="fr" ? "true" : "false");
+    document.getElementById("btn-en").setAttribute("aria-pressed", lang==="en" ? "true" : "false");
+    var nodes = document.querySelectorAll("[data-fr]");
+    for (var i=0;i<nodes.length;i++){
+      var el = nodes[i];
+      var val = el.getAttribute("data-" + lang);
+      if (val !== null) el.textContent = val;
+    }
+    var alts = document.querySelectorAll("[data-fr-alt]");
+    for (var j=0;j<alts.length;j++){
+      var a = alts[j].getAttribute("data-" + lang + "-alt");
+      if (a !== null) alts[j].setAttribute("alt", a);
+    }
+    updateSummary();
+  }
+  document.getElementById("btn-fr").addEventListener("click", function(){ setLang("fr"); });
+  document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
+
+  /* ---------- Project builder ---------- */
+  var finishValue = "aucune";
+  var finishChips = document.querySelectorAll("#builder-finish .chip");
+  finishChips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      finishChips.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      ch.setAttribute("aria-pressed","true");
+      finishValue = ch.getAttribute("data-finish");
+      updateSummary();
+    });
+  });
+  var colorChips = document.querySelectorAll("#builder-colors .chip");
+  colorChips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var on = ch.getAttribute("aria-pressed")==="true";
+      var activeCount = document.querySelectorAll('#builder-colors .chip[aria-pressed="true"]').length;
+      if (on && activeCount <= 1) return; /* keep at least one colour */
+      ch.setAttribute("aria-pressed", on ? "false" : "true");
+      updateSummary();
+    });
+  });
+  document.getElementById("sel-type").addEventListener("change", updateSummary);
+  document.getElementById("sel-format").addEventListener("change", updateSummary);
+  var qty = document.getElementById("qty");
+  qty.addEventListener("input", function(){
+    document.getElementById("qty-val").textContent = qty.value;
+    updateSummary();
+  });
+
+  function builderState(){
+    var colors = [];
+    colorChips.forEach(function(ch){
+      if (ch.getAttribute("aria-pressed")==="true") colors.push(ch.getAttribute("data-bcolor"));
+    });
+    return {
+      type: document.getElementById("sel-type").value,
+      format: document.getElementById("sel-format").value,
+      colors: colors,
+      qty: qty.value,
+      finish: finishValue
+    };
+  }
+  function summaryLines(st){
+    var s = STR[lang];
+    var colorNames = st.colors.map(function(c){ return COLOR_NAME[lang][c]; }).join(", ");
+    return [
+      s.type + " : " + TYPE_LABEL[lang][st.type],
+      s.format + " : " + FORMAT_LABEL[lang][st.format],
+      s.colors + " (" + st.colors.length + ") : " + colorNames,
+      s.copies + " : " + st.qty,
+      s.finish + " : " + FINISH_LABEL[lang][st.finish]
+    ];
+  }
+  function updateSummary(){
+    var st = builderState();
+    var lines = summaryLines(st);
+    var ul = document.getElementById("summary-list");
+    ul.innerHTML = "";
+    lines.forEach(function(line){
+      var li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+    var s = STR[lang];
+    var body = s.intro + "\n\n" + lines.join("\n") + "\n\n" + s.outro;
+    document.getElementById("mailto-btn").href =
+      "mailto:risopresse@gmail.com?subject=" + encodeURIComponent(s.subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function copyText(text, msgEl){
+    function done(){
+      msgEl.hidden = false;
+      setTimeout(function(){ msgEl.hidden = true; }, 2200);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  document.getElementById("copy-btn").addEventListener("click", function(){
+    var st = builderState();
+    var s = STR[lang];
+    var text = s.intro + "\n\n" + summaryLines(st).join("\n") + "\n\n" + s.outro;
+    copyText(text, document.getElementById("copied-msg"));
+  });
+  document.getElementById("copy-email-btn").addEventListener("click", function(){
+    copyText("risopresse@gmail.com", document.getElementById("copied-email-msg"));
+  });
+
+  /* init — français par défaut / French by default */
+  setLang("fr");
+})();
+</script>
+</body>
+</html>
